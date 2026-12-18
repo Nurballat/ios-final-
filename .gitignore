@@ -1,0 +1,21 @@
+# Xcode
+xcuserdata/
+DerivedData/
+build/
+*.xcscmblueprint
+*.xccheckout
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# Swift Package Manager (Package.resolved is committed on purpose)
+.build/
+.swiftpm/
+
+# macOS
+.DS_Store
+
+# Secrets: the TMDB API key is never committed
+Config/Secrets.xcconfig

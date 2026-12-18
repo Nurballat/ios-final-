@@ -1,0 +1,9 @@
+// App.xcconfig
+// Base build settings for the FilmGuide target.
+//
+// The TMDB API key lives in Secrets.xcconfig, which is NOT committed (.gitignore).
+// To set it up: copy Secrets.example.xcconfig to Secrets.xcconfig and paste your key.
+// "#include?" means: include the file if it exists, so the project still builds without it.
+
+TMDB_API_KEY =
+#include? "Secrets.xcconfig"
