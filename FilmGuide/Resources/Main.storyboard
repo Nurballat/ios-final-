@@ -1,0 +1,581 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="24765" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="TAB-vc-001">
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24743"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--Tab Bar Controller-->
+        <scene sceneID="TAB-sc-001">
+            <objects>
+                <tabBarController id="TAB-vc-001" sceneMemberID="viewController">
+                    <tabBar key="tabBar" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" id="TAB-tb-002">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="49"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </tabBar>
+                    <connections>
+                        <segue destination="NV1-vc-001" kind="relationship" relationship="viewControllers" id="TAB-sg-003"/>
+                        <segue destination="NV2-vc-001" kind="relationship" relationship="viewControllers" id="TAB-sg-004"/>
+                    </connections>
+                </tabBarController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="TAB-fr-005" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-1400" y="300"/>
+        </scene>
+        <!--Movies Navigation Controller-->
+        <scene sceneID="NV1-sc-001">
+            <objects>
+                <navigationController id="NV1-vc-001" userLabel="Movies Navigation Controller" sceneMemberID="viewController">
+                    <tabBarItem key="tabBarItem" title="Фильмы" image="film" catalog="system" id="NV1-ti-002"/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="NV1-nb-003">
+                        <rect key="frame" x="0.0" y="59" width="393" height="44"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <connections>
+                        <segue destination="MVC-vc-001" kind="relationship" relationship="rootViewController" id="NV1-sg-004"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="NV1-fr-005" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-700" y="-100"/>
+        </scene>
+        <!--Фильмы-->
+        <scene sceneID="MVC-sc-001">
+            <objects>
+                <viewController id="MVC-vc-001" customClass="MoviesViewController" customModule="FilmGuide" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="MVC-vw-002">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <searchBar contentMode="redraw" searchBarStyle="minimal" placeholder="Поиск фильмов" translatesAutoresizingMaskIntoConstraints="NO" id="MVC-sb-003">
+                                <rect key="frame" x="8" y="103" width="377" height="56"/>
+                                <textInputTraits key="textInputTraits" autocorrectionType="no" returnKeyType="search"/>
+                            </searchBar>
+                            <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" apportionsSegmentWidthsByContent="YES" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="MVC-cs-018" userLabel="Category Segmented Control">
+                                <rect key="frame" x="16" y="163" width="361" height="32"/>
+                                <segments>
+                                    <segment title="Популярные"/>
+                                    <segment title="Классика"/>
+                                </segments>
+                                <connections>
+                                    <action selector="categoryChanged:" destination="MVC-vc-001" eventType="valueChanged" id="MVC-a02-cc"/>
+                                </connections>
+                            </segmentedControl>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Сортировка" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="MVC-sl-004" userLabel="Sort Summary Label">
+                                <rect key="frame" x="20" y="159" width="353" height="16"/>
+                                <fontDescription key="fontDescription" style="UICTFontTextStyleFootnote"/>
+                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="120" sectionHeaderHeight="28" sectionFooterHeight="28" translatesAutoresizingMaskIntoConstraints="NO" id="MVC-tv-005">
+                                <rect key="frame" x="0.0" y="183" width="393" height="669"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                            </tableView>
+                            <label hidden="YES" opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Ничего не найдено." textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="MVC-el-006" userLabel="Empty Label">
+                                <rect key="frame" x="32" y="413.66666666666669" width="329" height="20.333333333333314"/>
+                                <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <stackView hidden="YES" opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="MVC-es-007" userLabel="Error Stack View">
+                                <rect key="frame" x="32" y="350" width="329" height="150"/>
+                                <subviews>
+                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="wifi.exclamationmark" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="MVC-ei-008" userLabel="Error Image View">
+                                        <rect key="frame" x="140.66666666666666" y="1" width="48" height="46"/>
+                                        <color key="tintColor" systemColor="systemOrangeColor"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="48" id="MVC-c01-eh"/>
+                                            <constraint firstAttribute="width" constant="48" id="MVC-c02-ew"/>
+                                        </constraints>
+                                    </imageView>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Ошибка загрузки" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="MVC-er-009" userLabel="Error Label">
+                                        <rect key="frame" x="102" y="60" width="125" height="20.333333333333329"/>
+                                        <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="MVC-rb-010" userLabel="Retry Button">
+                                        <rect key="frame" x="104.66666666666666" y="92.333333333333314" width="120" height="34.333333333333343"/>
+                                        <state key="normal" title="Button"/>
+                                        <buttonConfiguration key="configuration" style="filled" image="arrow.clockwise" catalog="system" title="Повторить" imagePadding="6"/>
+                                        <connections>
+                                            <action selector="retryTapped:" destination="MVC-vc-001" eventType="touchUpInside" id="MVC-a01-rt"/>
+                                        </connections>
+                                    </button>
+                                </subviews>
+                            </stackView>
+                            <activityIndicatorView opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" hidesWhenStopped="YES" animating="YES" style="large" translatesAutoresizingMaskIntoConstraints="NO" id="MVC-ai-011">
+                                <rect key="frame" x="178" y="408" width="37" height="37"/>
+                            </activityIndicatorView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="MVC-sa-012"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="MVC-sb-003" firstAttribute="top" secondItem="MVC-sa-012" secondAttribute="top" id="MVC-c03"/>
+                            <constraint firstItem="MVC-sb-003" firstAttribute="leading" secondItem="MVC-sa-012" secondAttribute="leading" constant="8" id="MVC-c04"/>
+                            <constraint firstItem="MVC-sa-012" firstAttribute="trailing" secondItem="MVC-sb-003" secondAttribute="trailing" constant="8" id="MVC-c05"/>
+                            <constraint firstItem="MVC-sl-004" firstAttribute="top" secondItem="MVC-cs-018" secondAttribute="bottom" constant="8" id="MVC-c06"/>
+                            <constraint firstItem="MVC-sl-004" firstAttribute="leading" secondItem="MVC-sa-012" secondAttribute="leading" constant="20" id="MVC-c07"/>
+                            <constraint firstItem="MVC-sa-012" firstAttribute="trailing" secondItem="MVC-sl-004" secondAttribute="trailing" constant="20" id="MVC-c08"/>
+                            <constraint firstItem="MVC-tv-005" firstAttribute="top" secondItem="MVC-sl-004" secondAttribute="bottom" constant="8" id="MVC-c09"/>
+                            <constraint firstItem="MVC-tv-005" firstAttribute="leading" secondItem="MVC-vw-002" secondAttribute="leading" id="MVC-c10"/>
+                            <constraint firstAttribute="trailing" secondItem="MVC-tv-005" secondAttribute="trailing" id="MVC-c11"/>
+                            <constraint firstAttribute="bottom" secondItem="MVC-tv-005" secondAttribute="bottom" id="MVC-c12"/>
+                            <constraint firstItem="MVC-el-006" firstAttribute="leading" secondItem="MVC-sa-012" secondAttribute="leading" constant="32" id="MVC-c13"/>
+                            <constraint firstItem="MVC-sa-012" firstAttribute="trailing" secondItem="MVC-el-006" secondAttribute="trailing" constant="32" id="MVC-c14"/>
+                            <constraint firstItem="MVC-el-006" firstAttribute="centerY" secondItem="MVC-sa-012" secondAttribute="centerY" id="MVC-c15"/>
+                            <constraint firstItem="MVC-es-007" firstAttribute="leading" secondItem="MVC-sa-012" secondAttribute="leading" constant="32" id="MVC-c16"/>
+                            <constraint firstItem="MVC-sa-012" firstAttribute="trailing" secondItem="MVC-es-007" secondAttribute="trailing" constant="32" id="MVC-c17"/>
+                            <constraint firstItem="MVC-es-007" firstAttribute="centerY" secondItem="MVC-sa-012" secondAttribute="centerY" id="MVC-c18"/>
+                            <constraint firstItem="MVC-ai-011" firstAttribute="centerX" secondItem="MVC-sa-012" secondAttribute="centerX" id="MVC-c19"/>
+                            <constraint firstItem="MVC-ai-011" firstAttribute="centerY" secondItem="MVC-sa-012" secondAttribute="centerY" id="MVC-c20"/>
+                            <constraint firstItem="MVC-cs-018" firstAttribute="top" secondItem="MVC-sb-003" secondAttribute="bottom" constant="4" id="MVC-c21"/>
+                            <constraint firstItem="MVC-cs-018" firstAttribute="leading" secondItem="MVC-sa-012" secondAttribute="leading" constant="16" id="MVC-c22"/>
+                            <constraint firstItem="MVC-sa-012" firstAttribute="trailing" secondItem="MVC-cs-018" secondAttribute="trailing" constant="16" id="MVC-c23"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Фильмы" id="MVC-ni-013">
+                        <barButtonItem key="rightBarButtonItem" image="line.3.horizontal.decrease.circle" catalog="system" id="MVC-bb-014" userLabel="Sort Bar Button">
+                            <connections>
+                                <segue destination="SNV-vc-001" kind="presentation" identifier="showSort" id="MVC-sg-015"/>
+                            </connections>
+                        </barButtonItem>
+                    </navigationItem>
+                    <connections>
+                        <outlet property="activityIndicator" destination="MVC-ai-011" id="MVC-o01"/>
+                        <outlet property="categorySegmentedControl" destination="MVC-cs-018" id="MVC-o09"/>
+                        <outlet property="emptyLabel" destination="MVC-el-006" id="MVC-o02"/>
+                        <outlet property="errorLabel" destination="MVC-er-009" id="MVC-o03"/>
+                        <outlet property="errorStackView" destination="MVC-es-007" id="MVC-o04"/>
+                        <outlet property="searchBar" destination="MVC-sb-003" id="MVC-o05"/>
+                        <outlet property="sortBarButton" destination="MVC-bb-014" id="MVC-o06"/>
+                        <outlet property="sortSummaryLabel" destination="MVC-sl-004" id="MVC-o07"/>
+                        <outlet property="tableView" destination="MVC-tv-005" id="MVC-o08"/>
+                        <segue destination="DVC-vc-001" kind="show" identifier="showDetail" id="MVC-sg-016"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="MVC-fr-017" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="0.0" y="-100"/>
+        </scene>
+        <!--Movie Detail View Controller-->
+        <scene sceneID="DVC-sc-001">
+            <objects>
+                <viewController id="DVC-vc-001" customClass="MovieDetailViewController" customModule="FilmGuide" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="DVC-vw-002">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" translatesAutoresizingMaskIntoConstraints="NO" id="DVC-sv-003">
+                                <rect key="frame" x="0.0" y="103" width="393" height="749"/>
+                                <subviews>
+                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="DVC-bi-004" userLabel="Banner Image View">
+                                        <rect key="frame" x="0.0" y="0.0" width="393" height="221"/>
+                                        <color key="backgroundColor" systemColor="secondarySystemBackgroundColor"/>
+                                        <color key="tintColor" systemColor="systemGrayColor"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" secondItem="DVC-bi-004" secondAttribute="height" multiplier="533:300" id="DVC-c01"/>
+                                        </constraints>
+                                    </imageView>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="DVC-ds-005" userLabel="Details Stack View">
+                                        <rect key="frame" x="16" y="237" width="361" height="480"/>
+                                        <subviews>
+                                            <stackView opaque="NO" contentMode="scaleToFill" alignment="top" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="DVC-hr-006" userLabel="Header Row">
+                                                <rect key="frame" x="0.0" y="0.0" width="361" height="150"/>
+                                                <subviews>
+                                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="DVC-pi-007" userLabel="Poster Image View">
+                                                        <rect key="frame" x="0.0" y="0.0" width="100" height="150"/>
+                                                        <color key="backgroundColor" systemColor="secondarySystemBackgroundColor"/>
+                                                        <color key="tintColor" systemColor="systemGrayColor"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="width" constant="100" id="DVC-c02"/>
+                                                            <constraint firstAttribute="height" constant="150" id="DVC-c03"/>
+                                                        </constraints>
+                                                    </imageView>
+                                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="DVC-is-008" userLabel="Info Stack View">
+                                                        <rect key="frame" x="116" y="0.0" width="245" height="100"/>
+                                                        <subviews>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Title" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="DVC-tl-009" userLabel="Title Label">
+                                                                <rect key="frame" x="0.0" y="0.0" width="245" height="26.333333333333332"/>
+                                                                <fontDescription key="fontDescription" style="UICTFontTextStyleTitle2"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Original Title" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="DVC-ot-010" userLabel="Original Title Label">
+                                                                <rect key="frame" x="0.0" y="32.333333333333329" width="245" height="18"/>
+                                                                <fontDescription key="fontDescription" style="UICTFontTextStyleSubhead"/>
+                                                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Genres" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="DVC-gl-024" userLabel="Genres Label">
+                                                                <rect key="frame" x="0.0" y="0.0" width="245" height="18"/>
+                                                                <fontDescription key="fontDescription" style="UICTFontTextStyleSubhead"/>
+                                                                <color key="textColor" name="AccentColor"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Year · Runtime" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="DVC-yr-011" userLabel="Year And Runtime Label">
+                                                                <rect key="frame" x="0.0" y="56.333333333333329" width="245" height="18"/>
+                                                                <fontDescription key="fontDescription" style="UICTFontTextStyleSubhead"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Score" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="DVC-sl-012" userLabel="Score Label">
+                                                                <rect key="frame" x="0.0" y="80.333333333333329" width="245" height="19.666666666666671"/>
+                                                                <fontDescription key="fontDescription" style="UICTFontTextStyleCallout"/>
+                                                                <color key="textColor" systemColor="systemGreenColor"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                        </subviews>
+                                                    </stackView>
+                                                </subviews>
+                                            </stackView>
+                                            <activityIndicatorView hidden="YES" opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" hidesWhenStopped="YES" style="medium" translatesAutoresizingMaskIntoConstraints="NO" id="DVC-ai-025" userLabel="Details Activity Indicator">
+                                                <rect key="frame" x="0.0" y="0.0" width="361" height="20"/>
+                                            </activityIndicatorView>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Director" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="DVC-dl-013" userLabel="Director Label">
+                                                <rect key="frame" x="0.0" y="166" width="361" height="20.333333333333343"/>
+                                                <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Tagline" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="DVC-pl-014" userLabel="Tagline Label">
+                                                <rect key="frame" x="0.0" y="202.33333333333334" width="361" height="20.333333333333343"/>
+                                                <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Описание" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="DVC-dh-015" userLabel="Description Header Label">
+                                                <rect key="frame" x="0.0" y="238.66666666666669" width="361" height="20.333333333333343"/>
+                                                <fontDescription key="fontDescription" style="UICTFontTextStyleHeadline"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Description" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="DVC-de-016" userLabel="Description Label">
+                                                <rect key="frame" x="0.0" y="275" width="361" height="20.333333333333314"/>
+                                                <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="DVC-fb-017" userLabel="Favorite Button">
+                                                <rect key="frame" x="0.0" y="311.33333333333331" width="361" height="50"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="50" id="DVC-c04"/>
+                                                </constraints>
+                                                <color key="tintColor" systemColor="systemPinkColor"/>
+                                                <state key="normal" title="Button"/>
+                                                <buttonConfiguration key="configuration" style="filled" image="heart" catalog="system" title="Добавить в избранное" imagePadding="8"/>
+                                                <connections>
+                                                    <action selector="favoriteTapped:" destination="DVC-vc-001" eventType="touchUpInside" id="DVC-a01"/>
+                                                </connections>
+                                            </button>
+                                        </subviews>
+                                    </stackView>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstItem="DVC-bi-004" firstAttribute="top" secondItem="DVC-cg-018" secondAttribute="top" id="DVC-c05"/>
+                                    <constraint firstItem="DVC-bi-004" firstAttribute="leading" secondItem="DVC-cg-018" secondAttribute="leading" id="DVC-c06"/>
+                                    <constraint firstItem="DVC-bi-004" firstAttribute="trailing" secondItem="DVC-cg-018" secondAttribute="trailing" id="DVC-c07"/>
+                                    <constraint firstItem="DVC-bi-004" firstAttribute="width" secondItem="DVC-fg-019" secondAttribute="width" id="DVC-c08"/>
+                                    <constraint firstItem="DVC-ds-005" firstAttribute="top" secondItem="DVC-bi-004" secondAttribute="bottom" constant="16" id="DVC-c09"/>
+                                    <constraint firstItem="DVC-ds-005" firstAttribute="leading" secondItem="DVC-cg-018" secondAttribute="leading" constant="16" id="DVC-c10"/>
+                                    <constraint firstItem="DVC-cg-018" firstAttribute="trailing" secondItem="DVC-ds-005" secondAttribute="trailing" constant="16" id="DVC-c11"/>
+                                    <constraint firstItem="DVC-cg-018" firstAttribute="bottom" secondItem="DVC-ds-005" secondAttribute="bottom" constant="24" id="DVC-c12"/>
+                                </constraints>
+                                <viewLayoutGuide key="contentLayoutGuide" id="DVC-cg-018"/>
+                                <viewLayoutGuide key="frameLayoutGuide" id="DVC-fg-019"/>
+                            </scrollView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="DVC-sa-020"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="DVC-sv-003" firstAttribute="top" secondItem="DVC-sa-020" secondAttribute="top" id="DVC-c13"/>
+                            <constraint firstItem="DVC-sv-003" firstAttribute="leading" secondItem="DVC-vw-002" secondAttribute="leading" id="DVC-c14"/>
+                            <constraint firstAttribute="trailing" secondItem="DVC-sv-003" secondAttribute="trailing" id="DVC-c15"/>
+                            <constraint firstAttribute="bottom" secondItem="DVC-sv-003" secondAttribute="bottom" id="DVC-c16"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" largeTitleDisplayMode="never" id="DVC-ni-021">
+                        <barButtonItem key="rightBarButtonItem" systemItem="action" id="DVC-bb-022">
+                            <connections>
+                                <action selector="shareTapped:" destination="DVC-vc-001" id="DVC-a02"/>
+                            </connections>
+                        </barButtonItem>
+                    </navigationItem>
+                    <connections>
+                        <outlet property="bannerImageView" destination="DVC-bi-004" id="DVC-o01"/>
+                        <outlet property="descriptionLabel" destination="DVC-de-016" id="DVC-o02"/>
+                        <outlet property="detailsActivityIndicator" destination="DVC-ai-025" id="DVC-o12"/>
+                        <outlet property="directorLabel" destination="DVC-dl-013" id="DVC-o03"/>
+                        <outlet property="favoriteButton" destination="DVC-fb-017" id="DVC-o04"/>
+                        <outlet property="genresLabel" destination="DVC-gl-024" id="DVC-o11"/>
+                        <outlet property="originalTitleLabel" destination="DVC-ot-010" id="DVC-o05"/>
+                        <outlet property="posterImageView" destination="DVC-pi-007" id="DVC-o06"/>
+                        <outlet property="scoreLabel" destination="DVC-sl-012" id="DVC-o08"/>
+                        <outlet property="taglineLabel" destination="DVC-pl-014" id="DVC-o07"/>
+                        <outlet property="titleLabel" destination="DVC-tl-009" id="DVC-o09"/>
+                        <outlet property="yearAndRuntimeLabel" destination="DVC-yr-011" id="DVC-o10"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="DVC-fr-023" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="700" y="300"/>
+        </scene>
+        <!--Sort Navigation Controller-->
+        <scene sceneID="SNV-sc-001">
+            <objects>
+                <navigationController id="SNV-vc-001" userLabel="Sort Navigation Controller" sceneMemberID="viewController">
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="SNV-nb-002">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="56"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <connections>
+                        <segue destination="SVC-vc-001" kind="relationship" relationship="rootViewController" id="SNV-sg-003"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="SNV-fr-004" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="700" y="-600"/>
+        </scene>
+        <!--Сортировка-->
+        <scene sceneID="SVC-sc-001">
+            <objects>
+                <viewController id="SVC-vc-001" customClass="SortViewController" customModule="FilmGuide" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="SVC-vw-002">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="842"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="SVC-ms-003" userLabel="Main Stack View">
+                                <rect key="frame" x="20" y="76" width="353" height="400"/>
+                                <subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="СОРТИРОВАТЬ ПО" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="SVC-fh-004" userLabel="Field Header Label">
+                                        <rect key="frame" x="0.0" y="0.0" width="353" height="16"/>
+                                        <fontDescription key="fontDescription" style="UICTFontTextStyleFootnote"/>
+                                        <color key="textColor" systemColor="secondaryLabelColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" apportionsSegmentWidthsByContent="YES" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="SVC-fs-005" userLabel="Field Segmented Control">
+                                        <rect key="frame" x="0.0" y="32" width="353" height="32"/>
+                                        <segments>
+                                            <segment title="Название"/>
+                                            <segment title="Год"/>
+                                        </segments>
+                                        <connections>
+                                            <action selector="fieldChanged:" destination="SVC-vc-001" eventType="valueChanged" id="SVC-a01"/>
+                                        </connections>
+                                    </segmentedControl>
+                                    <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="SVC-ar-006" userLabel="Ascending Row">
+                                        <rect key="frame" x="0.0" y="79" width="353" height="31"/>
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="249" verticalHuggingPriority="251" text="По возрастанию" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="SVC-al-007" userLabel="Ascending Label">
+                                                <rect key="frame" x="0.0" y="5.333333333333333" width="292" height="20.333333333333332"/>
+                                                <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" horizontalCompressionResistancePriority="1000" contentHorizontalAlignment="center" contentVerticalAlignment="center" on="YES" translatesAutoresizingMaskIntoConstraints="NO" id="SVC-as-008" userLabel="Ascending Switch">
+                                                <rect key="frame" x="304" y="0.0" width="51" height="31"/>
+                                                <connections>
+                                                    <action selector="ascendingChanged:" destination="SVC-vc-001" eventType="valueChanged" id="SVC-a02"/>
+                                                </connections>
+                                            </switch>
+                                        </subviews>
+                                    </stackView>
+                                    <stackView opaque="NO" contentMode="scaleToFill" alignment="firstBaseline" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="SVC-sr-009" userLabel="Score Row">
+                                        <rect key="frame" x="0.0" y="126" width="353" height="20.333333333333343"/>
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="249" verticalHuggingPriority="251" text="Минимальный рейтинг" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="SVC-sh-010" userLabel="Score Header Label">
+                                                <rect key="frame" x="0.0" y="0.0" width="300" height="20.333333333333332"/>
+                                                <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="1000" text="любой" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="SVC-sv-011" userLabel="Minimum Score Label">
+                                                <rect key="frame" x="312" y="0.0" width="41" height="20.333333333333332"/>
+                                                <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                        </subviews>
+                                    </stackView>
+                                    <slider opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" minValue="0.0" maxValue="10" translatesAutoresizingMaskIntoConstraints="NO" id="SVC-ss-012" userLabel="Minimum Rating Slider">
+                                        <rect key="frame" x="-2" y="162.33333333333334" width="357" height="31"/>
+                                        <connections>
+                                            <action selector="minimumRatingChanged:" destination="SVC-vc-001" eventType="valueChanged" id="SVC-a03"/>
+                                        </connections>
+                                    </slider>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="ЖАНР" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="SVC-gh-020" userLabel="Genre Header Label">
+                                        <rect key="frame" x="0.0" y="0.0" width="353" height="16"/>
+                                        <fontDescription key="fontDescription" style="UICTFontTextStyleFootnote"/>
+                                        <color key="textColor" systemColor="secondaryLabelColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="SVC-gb-021" userLabel="Genre Button">
+                                        <rect key="frame" x="0.0" y="0.0" width="353" height="44"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="44" id="SVC-c08"/>
+                                        </constraints>
+                                        <state key="normal" title="Button"/>
+                                        <buttonConfiguration key="configuration" style="gray" image="chevron.up.chevron.down" catalog="system" imagePlacement="trailing" title="Все жанры" imagePadding="8"/>
+                                    </button>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Будет применено" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="SVC-pl-013" userLabel="Preview Label">
+                                        <rect key="frame" x="0.0" y="208.33333333333334" width="353" height="16"/>
+                                        <fontDescription key="fontDescription" style="UICTFontTextStyleFootnote"/>
+                                        <color key="textColor" systemColor="secondaryLabelColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="SVC-ab-014" userLabel="Apply Button">
+                                        <rect key="frame" x="0.0" y="240.33333333333334" width="353" height="50"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="50" id="SVC-c01"/>
+                                        </constraints>
+                                        <state key="normal" title="Button"/>
+                                        <buttonConfiguration key="configuration" style="filled" title="Применить"/>
+                                        <connections>
+                                            <action selector="applyTapped:" destination="SVC-vc-001" eventType="touchUpInside" id="SVC-a04"/>
+                                        </connections>
+                                    </button>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="SVC-rb-015" userLabel="Reset Button">
+                                        <rect key="frame" x="0.0" y="306.33333333333331" width="353" height="50"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="50" id="SVC-c02"/>
+                                        </constraints>
+                                        <state key="normal" title="Button"/>
+                                        <buttonConfiguration key="configuration" style="gray" title="Сбросить"/>
+                                        <connections>
+                                            <action selector="resetTapped:" destination="SVC-vc-001" eventType="touchUpInside" id="SVC-a05"/>
+                                        </connections>
+                                    </button>
+                                </subviews>
+                            </stackView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="SVC-sa-016"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="SVC-ms-003" firstAttribute="top" secondItem="SVC-sa-016" secondAttribute="top" constant="20" id="SVC-c04"/>
+                            <constraint firstItem="SVC-ms-003" firstAttribute="leading" secondItem="SVC-sa-016" secondAttribute="leading" constant="20" id="SVC-c05"/>
+                            <constraint firstItem="SVC-sa-016" firstAttribute="trailing" secondItem="SVC-ms-003" secondAttribute="trailing" constant="20" id="SVC-c06"/>
+                            <constraint firstItem="SVC-sa-016" firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="SVC-ms-003" secondAttribute="bottom" constant="20" id="SVC-c07"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Сортировка" id="SVC-ni-017">
+                        <barButtonItem key="leftBarButtonItem" systemItem="cancel" id="SVC-bb-018">
+                            <connections>
+                                <action selector="cancelTapped:" destination="SVC-vc-001" id="SVC-a06"/>
+                            </connections>
+                        </barButtonItem>
+                    </navigationItem>
+                    <connections>
+                        <outlet property="ascendingSwitch" destination="SVC-as-008" id="SVC-o01"/>
+                        <outlet property="fieldSegmentedControl" destination="SVC-fs-005" id="SVC-o02"/>
+                        <outlet property="genreButton" destination="SVC-gb-021" id="SVC-o06"/>
+                        <outlet property="minimumRatingLabel" destination="SVC-sv-011" id="SVC-o03"/>
+                        <outlet property="minimumRatingSlider" destination="SVC-ss-012" id="SVC-o04"/>
+                        <outlet property="previewLabel" destination="SVC-pl-013" id="SVC-o05"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="SVC-fr-019" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1400" y="-600"/>
+        </scene>
+        <!--Favorites Navigation Controller-->
+        <scene sceneID="NV2-sc-001">
+            <objects>
+                <navigationController id="NV2-vc-001" userLabel="Favorites Navigation Controller" sceneMemberID="viewController">
+                    <tabBarItem key="tabBarItem" title="Избранное" image="heart" catalog="system" id="NV2-ti-002"/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="NV2-nb-003">
+                        <rect key="frame" x="0.0" y="59" width="393" height="44"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <connections>
+                        <segue destination="FVC-vc-001" kind="relationship" relationship="rootViewController" id="NV2-sg-004"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="NV2-fr-005" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-700" y="700"/>
+        </scene>
+        <!--Избранное-->
+        <scene sceneID="FVC-sc-001">
+            <objects>
+                <viewController id="FVC-vc-001" customClass="FavoritesViewController" customModule="FilmGuide" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="FVC-vw-002">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="120" sectionHeaderHeight="28" sectionFooterHeight="28" translatesAutoresizingMaskIntoConstraints="NO" id="FVC-tv-003">
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                            </tableView>
+                            <stackView hidden="YES" opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="FVC-es-004" userLabel="Empty Stack View">
+                                <rect key="frame" x="32" y="380" width="329" height="100"/>
+                                <subviews>
+                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="heart.slash" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="FVC-ei-005" userLabel="Empty Image View">
+                                        <rect key="frame" x="140.66666666666666" y="1" width="48" height="46"/>
+                                        <color key="tintColor" systemColor="systemGrayColor"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="48" id="FVC-c01"/>
+                                            <constraint firstAttribute="width" constant="48" id="FVC-c02"/>
+                                        </constraints>
+                                    </imageView>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Пока нет избранных фильмов. Откройте фильм и нажмите «Добавить в избранное»." textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="FVC-el-006" userLabel="Empty Label">
+                                        <rect key="frame" x="0.0" y="60" width="329" height="40.666666666666671"/>
+                                        <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                                        <color key="textColor" systemColor="secondaryLabelColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                </subviews>
+                            </stackView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="FVC-sa-007"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="FVC-tv-003" firstAttribute="top" secondItem="FVC-vw-002" secondAttribute="top" id="FVC-c03"/>
+                            <constraint firstItem="FVC-tv-003" firstAttribute="leading" secondItem="FVC-vw-002" secondAttribute="leading" id="FVC-c04"/>
+                            <constraint firstAttribute="trailing" secondItem="FVC-tv-003" secondAttribute="trailing" id="FVC-c05"/>
+                            <constraint firstAttribute="bottom" secondItem="FVC-tv-003" secondAttribute="bottom" id="FVC-c06"/>
+                            <constraint firstItem="FVC-es-004" firstAttribute="leading" secondItem="FVC-sa-007" secondAttribute="leading" constant="32" id="FVC-c07"/>
+                            <constraint firstItem="FVC-sa-007" firstAttribute="trailing" secondItem="FVC-es-004" secondAttribute="trailing" constant="32" id="FVC-c08"/>
+                            <constraint firstItem="FVC-es-004" firstAttribute="centerY" secondItem="FVC-sa-007" secondAttribute="centerY" id="FVC-c09"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Избранное" id="FVC-ni-008"/>
+                    <connections>
+                        <outlet property="emptyStackView" destination="FVC-es-004" id="FVC-o01"/>
+                        <outlet property="tableView" destination="FVC-tv-003" id="FVC-o02"/>
+                        <segue destination="DVC-vc-001" kind="show" identifier="showDetail" id="FVC-sg-009"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="FVC-fr-010" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="0.0" y="700"/>
+        </scene>
+    </scenes>
+    <resources>
+        <image name="arrow.clockwise" catalog="system" width="32" height="32"/>
+        <image name="chevron.up.chevron.down" catalog="system" width="32" height="32"/>
+        <image name="film" catalog="system" width="32" height="32"/>
+        <image name="heart" catalog="system" width="32" height="32"/>
+        <image name="heart.slash" catalog="system" width="32" height="32"/>
+        <image name="line.3.horizontal.decrease.circle" catalog="system" width="32" height="32"/>
+        <image name="wifi.exclamationmark" catalog="system" width="32" height="32"/>
+        <namedColor name="AccentColor">
+            <color red="0.17999999999999999" green="0.41999999999999998" blue="0.56000000000000005" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <systemColor name="secondaryLabelColor">
+            <color red="0.23529411759999999" green="0.23529411759999999" blue="0.26274509800000001" alpha="0.59999999999999998" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="secondarySystemBackgroundColor">
+            <color red="0.94901960780000005" green="0.94901960780000005" blue="0.96862745100000003" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+        <systemColor name="systemGrayColor">
+            <color red="0.5568627451" green="0.5568627451" blue="0.57647058819999997" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemGreenColor">
+            <color red="0.20392156859999999" green="0.78039215689999997" blue="0.34901960780000002" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemOrangeColor">
+            <color red="1" green="0.55294117649999996" blue="0.15686274510000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemPinkColor">
+            <color red="1" green="0.1764705882" blue="0.33333333329999998" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+    </resources>
+</document>
